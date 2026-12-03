@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example Plumbing | Local plumber in Anytown</title>
+  <meta name="description" content="Example website for a fictional plumbing business in Anytown. Not a real business. Built by Born Digital.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- Lucide icons (ISC licence), used through <use href="#i-..."> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-move-up-right" viewBox="0 0 24 24"><path d="M13 5h6v6"/><path d="M19 5 5 19"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="top-strip">
+      <div class="container top-strip-inner">
+        <div class="top-strip-contact">
+          <a href="tel:+447700900123"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg>07700 900123</a>
+          <a href="mailto:hello@example.com"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-mail"/></svg>hello@example.com</a>
+        </div>
+        <p class="top-strip-demo"><a href="https://www.borndigitalsolutions.co.uk/" target="_blank" rel="noopener">Example website, not a real business. Built by Born Digital.</a></p>
+      </div>
+    </div>
+    <div class="nav">
+      <div class="container nav-inner">
+        <a class="logo" href="#top" aria-label="Example Plumbing, back to top">
+          <span class="logo-mark" aria-hidden="true"><svg class="ic" width="22" height="22"><use href="#i-wrench"/></svg></span>
+          <span class="logo-words">
+            <span class="logo-name">Example Plumbing</span>
+            <span class="logo-sub">Repairs · Bathrooms · Heating</span>
+          </span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="#top" aria-current="page">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="quote/index.html">Boiler prices</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-primary nav-cta" href="#contact">Get a free quote<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu-top">
+      <a class="logo" href="#top" aria-label="Example Plumbing, back to top">
+        <span class="logo-mark" aria-hidden="true"><svg class="ic" width="22" height="22"><use href="#i-wrench"/></svg></span>
+        <span class="logo-words">
+          <span class="logo-name">Example Plumbing</span>
+          <span class="logo-sub">Repairs · Bathrooms · Heating</span>
+        </span>
+      </a>
+      <button class="menu-close" type="button" aria-label="Close menu">
+        <svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="#top">Home<svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="#services">Services<svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="quote/index.html">Boiler prices<svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="#about">About<svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="#reviews">Reviews<svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      <li><a href="#contact">Contact<svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+    </ul>
+    <div class="mobile-menu-contact">
+      <a class="contact-item" href="tel:+447700900123">
+        <span class="contact-icon"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg></span>
+        <span><span class="contact-label">Call us today</span><span class="contact-value">07700 900123</span></span>
+      </a>
+      <a class="contact-item" href="mailto:hello@example.com">
+        <span class="contact-icon"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg></span>
+        <span><span class="contact-label">Email us</span><span class="contact-value">hello@example.com</span></span>
+      </a>
+      <a class="btn btn-primary btn-block" href="#contact">Get a free quote<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-row">
+      <div class="hero-content">
+        <p class="chip chip-glass reveal-load"><span class="chip-dot" aria-hidden="true"></span>Repairs · Bathrooms · Taps · Radiators</p>
+        <h1 class="h1 reveal-load" style="--d:.08s">Friendly, reliable plumbing across <span class="accent-on-dark">Anytown</span></h1>
+        <p class="body-lg hero-lead reveal-load" style="--d:.16s">From dripping taps and leaks to complete bathroom installations, we’re a local plumber looking after homes across Anytown and the villages around it.</p>
+        <div class="btn-row reveal-load" style="--d:.24s">
+          <a class="btn btn-primary" href="#contact">Get a free quote<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn-secondary" href="#services">Our services<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <div class="hero-contact reveal-load" style="--d:.32s">
+          <a class="contact-item on-dark" href="tel:+447700900123">
+            <span class="contact-icon"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <span><span class="contact-label">Call us today</span><span class="contact-value">07700 900123</span></span>
+          </a>
+          <p class="hero-note">Free, no-obligation quotes</p>
+        </div>
+      </div>
+
+      <!-- Boiler quote card: opens the boiler funnel in quote/ -->
+      <aside class="boiler-card reveal-load" style="--d:.4s" aria-labelledby="boiler-card-title">
+        <p class="boiler-badge"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-flame"/></svg>Online boiler prices</p>
+        <h2 class="h3" id="boiler-card-title">Need a new boiler?</h2>
+        <p class="boiler-lead">See your fitted price in two minutes. No home visit needed to get a number.</p>
+        <form class="boiler-form" action="quote/index.html" novalidate>
+          <label class="field-label" for="boiler-pc">Your postcode</label>
+          <div class="boiler-form-row">
+            <input id="boiler-pc" type="text" name="postcode" value="AB1 2CD" autocomplete="postal-code" autocapitalize="characters">
+            <button class="btn btn-primary" type="submit">Get my price<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+          <p class="boiler-demo-note">AB1 2CD is a demo postcode, filled in so you can try the quote.</p>
+        </form>
+        <ul class="boiler-ticks">
+          <li><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-circle-check"/></svg>Fitted prices, VAT included</li>
+          <li><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-circle-check"/></svg>Ideal, Worcester, Baxi and Vaillant</li>
+        </ul>
+      </aside>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="highlights" aria-label="Why choose us">
+      <div class="container highlights-grid">
+        <div class="highlight reveal">
+          <span class="highlight-icon"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-circle-check"/></svg></span>
+          <span><span class="highlight-title">Clear, honest quotes</span><span class="highlight-sub">No pressure, no surprises</span></span>
+        </div>
+        <div class="highlight reveal" style="--d:.08s">
+          <span class="highlight-icon"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+          <span><span class="highlight-title">Quality workmanship</span><span class="highlight-sub">Built to last</span></span>
+        </div>
+        <div class="highlight reveal" style="--d:.16s">
+          <span class="highlight-icon"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <span><span class="highlight-title">On time, every time</span><span class="highlight-sub">We turn up when we say</span></span>
+        </div>
+        <div class="highlight reveal" style="--d:.24s">
+          <span class="highlight-icon"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
+          <span><span class="highlight-title">Local &amp; reliable</span><span class="highlight-sub">Anytown &amp; nearby</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section section-light" id="services">
+      <div class="container stack-48">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span>Our main services</p>
+            <h2 class="h2">Plumbing for <span class="accent">kitchens, bathrooms &amp; beyond</span></h2>
+          </div>
+          <div class="section-head-side">
+            <p class="body">These are the jobs we’re asked for most. Whatever you need, we’ll talk it through, give you a clear price and get it sorted properly.</p>
+            <a class="btn btn-dark" href="#contact">Discuss your job<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <div class="carousel-arrows" hidden>
+            <button class="carousel-btn" type="button" data-dir="-1" aria-label="Previous services"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <button class="carousel-btn" type="button" data-dir="1" aria-label="Next services"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          </div>
+        </div>
+
+        <div class="service-row" tabindex="0" aria-label="Main services">
+          <a class="service-card reveal" href="#contact" style="--d:.08s">
+            <img src="images/service-repairs.jpg" alt="A plumber fixing the pipework under a sink" width="640" height="820" loading="lazy">
+            <span class="service-body">
+              <span class="h3">Leaks &amp; Repairs</span>
+              <span class="service-desc">Dripping taps, leaking pipes, faulty valves and burst joints, found and fixed quickly with as little mess as possible.</span>
+              <span class="service-link">Get a quote<span class="service-arrow"><svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span>
+            </span>
+          </a>
+          <a class="service-card reveal" href="#contact" style="--d:.16s">
+            <img src="images/service-bathrooms.jpg" alt="A finished bathroom with a walk-in shower and wooden vanity unit" width="640" height="820" loading="lazy">
+            <span class="service-body">
+              <span class="h3">Bathroom Installations</span>
+              <span class="service-desc">Complete bathroom and shower room fits, from taking out the old suite to connecting and finishing the new one.</span>
+              <span class="service-link">Get a quote<span class="service-arrow"><svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span>
+            </span>
+          </a>
+          <a class="service-card reveal" href="#contact" style="--d:.24s">
+            <img src="images/service-taps.jpg" alt="Water running from a modern kitchen tap into a sink" width="640" height="820" loading="lazy">
+            <span class="service-body">
+              <span class="h3">Taps, Toilets &amp; Showers</span>
+              <span class="service-desc">New taps, toilets, cisterns and showers supplied or fitted, plus repairs to the ones you already have.</span>
+              <span class="service-link">Get a quote<span class="service-arrow"><svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span>
+            </span>
+          </a>
+          <a class="service-card reveal" href="quote/index.html" style="--d:.32s">
+            <img src="images/service-radiators.jpg" alt="A white radiator on a concrete wall" width="640" height="820" loading="lazy">
+            <span class="service-body">
+              <span class="h3">Boilers &amp; Heating</span>
+              <span class="service-desc">See your fitted price for a new boiler online in two minutes. We also fit radiators, valves and towel rails.</span>
+              <span class="service-link">Get your boiler price<span class="service-arrow"><svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span></span>
+            </span>
+          </a>
+        </div>
+
+        <div class="also-offer reveal">
+          <p class="also-label">We also offer:</p>
+          <ul class="chip-list">
+            <li><a class="link-chip" href="#contact">Outside taps<svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-move-up-right"/></svg></a></li>
+            <li><a class="link-chip" href="#contact">Blocked sinks<svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-move-up-right"/></svg></a></li>
+            <li><a class="link-chip" href="#contact">Appliance plumbing<svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-move-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-light about" id="about">
+      <div class="container about-row">
+        <div class="about-photo reveal">
+          <img src="images/about-plumber.jpg" alt="A plumber in work gloves fitting a toilet cistern against a tiled wall" width="1100" height="1200" loading="lazy">
+          <div class="about-badge">
+            <span class="about-badge-big">Local</span>
+            <span class="about-badge-small">Plumbers based<br>in Anytown</span>
+          </div>
+        </div>
+        <div class="about-text reveal" style="--d:.08s">
+          <p class="chip"><span class="chip-dot" aria-hidden="true"></span>About us</p>
+          <h2 class="h2">A local plumber who takes <span class="accent">pride in every job</span></h2>
+          <p class="body-lg">We’re Example Plumbing, a local business looking after homes in Anytown and the villages around it. We treat every job as if it were in our own home.</p>
+          <p class="body">Whether it’s a dripping tap or a brand new bathroom, you’ll get the same care: a clear quote, a tidy job and work that lasts.</p>
+          <ul class="checklist">
+            <li><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-circle-check"/></svg>Clear quotes with no hidden surprises</li>
+            <li><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-circle-check"/></svg>Punctual, tidy and respectful in your home</li>
+            <li><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-circle-check"/></svg>Quality parts and a lasting finish</li>
+          </ul>
+          <div class="about-actions">
+            <a class="btn btn-primary" href="#contact">Get a free quote<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="contact-item" href="tel:+447700900123">
+              <span class="contact-icon"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg></span>
+              <span><span class="contact-label">Call us today</span><span class="contact-value">07700 900123</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accreditations (placeholder) -->
+    <section class="accreditations" aria-label="Accreditations and memberships">
+      <div class="container accreditations-inner">
+        <div class="rule-title">
+          <span class="rule-line" aria-hidden="true"></span>
+          <p class="eyebrow">Accreditations &amp; memberships</p>
+          <span class="rule-line" aria-hidden="true"></span>
+        </div>
+        <div class="placeholder-row">
+          <p class="placeholder"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-badge"/></svg>Accreditation badges go here</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews (placeholder) -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="dark-panel reviews-panel">
+          <div class="reviews-head reveal">
+            <p class="chip chip-glass"><span class="chip-dot" aria-hidden="true"></span>Customer reviews</p>
+            <h2 class="h2 on-dark">What our customers say</h2>
+            <p class="body on-dark-soft">Reviews from real customers will appear here once the business is live.</p>
+          </div>
+          <div class="review-grid">
+            <div class="review-card reveal" style="--d:.08s">
+              <p class="review-placeholder">Customer review goes here</p>
+              <div class="review-meta"><span class="review-name">Customer name</span><span class="review-job">Type of job · Town</span></div>
+            </div>
+            <div class="review-card reveal" style="--d:.16s">
+              <p class="review-placeholder">Customer review goes here</p>
+              <div class="review-meta"><span class="review-name">Customer name</span><span class="review-job">Type of job · Town</span></div>
+            </div>
+            <div class="review-card reveal" style="--d:.24s">
+              <p class="review-placeholder">Customer review goes here</p>
+              <div class="review-meta"><span class="review-name">Customer name</span><span class="review-job">Type of job · Town</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Areas -->
+    <section class="areas section-light" aria-labelledby="areas-title">
+      <div class="container">
+        <div class="dark-panel areas-panel reveal">
+          <div class="areas-text">
+            <span class="areas-icon"><svg class="ic" width="26" height="26" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
+            <h2 class="h3 on-dark" id="areas-title">Areas we cover</h2>
+            <p class="body on-dark-soft">Based in Anytown, we work across the surrounding towns and villages, including:</p>
+          </div>
+          <ul class="town-list">
+            <li>Anytown</li>
+            <li>Nearby Village</li>
+            <li>Another Town</li>
+            <li>Market Town</li>
+            <li>Riverside</li>
+            <li>Hillcrest</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-light contact" id="contact">
+      <div class="container contact-row">
+        <div class="contact-details reveal">
+          <p class="chip"><span class="chip-dot" aria-hidden="true"></span>Get in touch</p>
+          <h2 class="h2">Need a plumber? <span class="accent nowrap">Let’s talk.</span></h2>
+          <p class="body-lg">Tell us a little about what you need and we’ll get back to you to arrange a visit and quote.</p>
+          <div class="contact-list">
+            <a class="contact-item" href="tel:+447700900123">
+              <span class="contact-icon"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg></span>
+              <span><span class="contact-label">Call us today</span><span class="contact-value">07700 900123</span></span>
+            </a>
+            <a class="contact-item" href="mailto:hello@example.com">
+              <span class="contact-icon"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <span><span class="contact-label">Email us</span><span class="contact-value">hello@example.com</span></span>
+            </a>
+          </div>
+          <p class="hours">Open Monday to Saturday, 8am to 6pm</p>
+        </div>
+
+        <form class="quote-form reveal" style="--d:.08s" novalidate>
+          <h3 class="h3">Request a free quote</h3>
+          <div class="form-row">
+            <label class="field"><span class="field-label">Your name</span><input type="text" name="name" placeholder="Jane Smith" autocomplete="name" required></label>
+            <label class="field"><span class="field-label">Phone number</span><input type="tel" name="phone" placeholder="07700 900000" autocomplete="tel" required></label>
+          </div>
+          <div class="form-row">
+            <label class="field"><span class="field-label">Email address</span><input type="email" name="email" placeholder="jane@email.com" autocomplete="email"></label>
+            <label class="field"><span class="field-label">Postcode or town</span><input type="text" name="postcode" placeholder="e.g. AB1 2CD" autocomplete="postal-code"></label>
+          </div>
+          <label class="field"><span class="field-label">Type of work</span>
+            <span class="select-wrap">
+              <select name="work">
+                <option value="">Choose one...</option>
+                <option>Leak or repair</option>
+                <option>Bathroom installation</option>
+                <option>Taps, toilets or showers</option>
+                <option>New boiler</option>
+                <option>Radiators or heating</option>
+                <option>Something else</option>
+              </select>
+              <svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </span>
+          </label>
+          <label class="field"><span class="field-label">Tell us about the job</span><textarea name="message" rows="4" placeholder="e.g. A dripping kitchen tap and a bath that drains slowly"></textarea></label>
+          <button class="btn btn-primary btn-block" type="submit">Send enquiry<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-send"/></svg></button>
+          <p class="form-note" role="status">This is an example form. Nothing you type is sent anywhere.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <a class="logo logo-light" href="#top" aria-label="Example Plumbing, back to top">
+            <span class="logo-mark" aria-hidden="true"><svg class="ic" width="22" height="22"><use href="#i-wrench"/></svg></span>
+            <span class="logo-words">
+              <span class="logo-name">Example Plumbing</span>
+              <span class="logo-sub">Repairs · Bathrooms · Heating</span>
+            </span>
+          </a>
+          <p class="footer-blurb">Local plumbers in Anytown. Honest prices, tidy work and a finish we’re proud to put our name to.</p>
+          <a class="contact-item on-dark" href="tel:+447700900123">
+            <span class="contact-icon"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <span><span class="contact-label">Call us today</span><span class="contact-value">07700 900123</span></span>
+          </a>
+          <a class="contact-item on-dark" href="mailto:hello@example.com">
+            <span class="contact-icon"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span><span class="contact-label">Email us</span><span class="contact-value">hello@example.com</span></span>
+          </a>
+        </div>
+        <div>
+          <h2 class="footer-title">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="quote/index.html">Boiler prices</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Main services</h2>
+          <ul class="footer-links">
+            <li><a href="#services">Leaks &amp; Repairs</a></li>
+            <li><a href="#services">Bathroom Installations</a></li>
+            <li><a href="#services">Taps, Toilets &amp; Showers</a></li>
+            <li><a href="quote/index.html">Boilers &amp; Heating</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Areas we cover</h2>
+          <p class="footer-text">Anytown and surrounding areas, including Nearby Village, Another Town and Market Town.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Example Plumbing. All rights reserved.</p>
+        <p><a href="https://www.borndigitalsolutions.co.uk/" target="_blank" rel="noopener">Example website, not a real business. Built by Born Digital.</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="call-bar" aria-hidden="true">
+    <a class="contact-item on-dark" href="tel:+447700900123" tabindex="-1">
+      <span class="contact-icon"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg></span>
+      <span><span class="contact-label">Call us today</span><span class="contact-value">07700 900123</span></span>
+    </a>
+    <a class="btn btn-primary btn-sm" href="#contact" tabindex="-1">Get quote<svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

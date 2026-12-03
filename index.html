@@ -788,35 +788,34 @@
     <div class="container demo">
       <div class="reveal">
         <div class="browser">
-          <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">example-solar-and-energy.co.uk</span></div>
+          <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">example-plumbing.co.uk</span></div>
           <div class="browser__screen">
-            <img src="images/demo-solar.jpg" alt="Homepage of the Example Solar and Energy demo website" width="1200" height="2500" decoding="async">
+            <img src="images/demo-plumber.jpg" alt="Homepage of the Example Plumbing demo website" width="1200" height="2500" decoding="async">
           </div>
         </div>
         <div class="quote" data-quote aria-hidden="true">
-          <div class="quote__top"><span>Instant solar quote</span><span data-quote-step>Step 1 of 4</span></div>
+          <div class="quote__top"><span>New boiler price</span><span data-quote-step>Step 1 of 4</span></div>
           <div class="quote__track"><span class="quote__fill" data-quote-fill></span></div>
-          <p class="quote__q" data-quote-q>What kind of property is it?</p>
+          <p class="quote__q" data-quote-q>Who's the boiler for?</p>
           <div class="quote__opts" data-quote-opts>
-            <span class="quote__opt">Detached house</span>
-            <span class="quote__opt">Semi detached</span>
-            <span class="quote__opt">Terraced</span>
+            <span class="quote__opt">Homeowner</span>
+            <span class="quote__opt">Landlord</span>
           </div>
-          <div class="quote__price"><small>Your estimated price</small><b>£<span data-quote-price>6,450</span></b><small>Based on the installer's own figures</small></div>
+          <div class="quote__price"><small>Ideal Logic Max Combi 30, fitted</small><b>£<span data-quote-price>2,790</span></b><small>VAT included. From the plumber's own price list.</small></div>
         </div>
       </div>
 
       <div class="reveal" style="--d: 0.1s">
         <span class="eyebrow">See it working</span>
         <h2 class="h2" id="demo-title">A site that <em>prices the job</em> for you.</h2>
-        <p class="lede">Here's the kind of thing we build. A solar installer's site with a quote funnel that gives the customer a price on the spot, worked out from the installer's own numbers.</p>
+        <p class="lede">Here's the kind of thing we build. A local plumber's site with a boiler quote that gives the customer a fitted price on the spot, worked out from the plumber's own price list.</p>
         <ol class="demo__list">
-          <li><b>1</b><span>The customer answers a few quick questions about their home.</span></li>
+          <li><b>1</b><span>The customer answers a few quick questions about their home and boiler.</span></li>
           <li><b>2</b><span>They get a realistic price straight away, not "we'll be in touch".</span></li>
           <li><b>3</b><span>You get a warm enquiry with all the details, ready to book.</span></li>
         </ol>
         <div class="btn-row">
-          <a class="btn" href="demos/solar-example/" target="_blank" rel="noopener">Try the live demo <svg class="icon arrow" viewBox="0 0 256 256" aria-hidden="true"><line x1="40" y1="128" x2="216" y2="128"/><polyline points="144 56 216 128 144 200"/></svg></a>
+          <a class="btn" href="demos/plumber-example/" target="_blank" rel="noopener">Try the live demo <svg class="icon arrow" viewBox="0 0 256 256" aria-hidden="true"><line x1="40" y1="128" x2="216" y2="128"/><polyline points="144 56 216 128 144 200"/></svg></a>
         </div>
         <p class="demo__note">A demo business, built to show how it works. Opens in a new tab.</p>
       </div>
@@ -1162,10 +1161,10 @@
   /* ---------- Demo: step through the quote funnel ---------- */
   var quote = $("[data-quote]");
   var steps = [
-    { q: "What kind of property is it?", o: ["Detached house", "Semi detached", "Terraced"], pick: 1 },
-    { q: "Which way does the main roof face?", o: ["South", "East or west", "Not sure"], pick: 0 },
-    { q: "Roughly what's your monthly electricity bill?", o: ["Under £80", "£80 to £150", "Over £150"], pick: 1 },
-    { q: "Do you want a battery too?", o: ["Yes, add a battery", "Panels only", "Tell me more"], pick: 0 }
+    { q: "Who's the boiler for?", o: ["Homeowner", "Landlord"], pick: 0 },
+    { q: "Is the property on mains gas?", o: ["Yes, mains gas", "Not sure", "Oil or electric"], pick: 0 },
+    { q: "What sort of property is it?", o: ["Terraced", "Semi-detached", "Detached"], pick: 1 },
+    { q: "How many bathrooms?", o: ["1", "2", "3+"], pick: 0 }
   ];
   var qStep = $("[data-quote-step]");
   var qFill = $("[data-quote-fill]");
@@ -1184,7 +1183,7 @@
       var anim = function (t) {
         if (!start) start = t;
         var k = Math.min(1, (t - start) / 1000);
-        qPrice.textContent = Math.round(8950 * (1 - Math.pow(1 - k, 3))).toLocaleString("en-GB");
+        qPrice.textContent = Math.round(2790 * (1 - Math.pow(1 - k, 3))).toLocaleString("en-GB");
         if (k < 1) requestAnimationFrame(anim);
       };
       requestAnimationFrame(anim);
