@@ -1,4 +1,10 @@
 {
+  "headers": [
+    {
+      "source": "/demos/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
   "redirects": [
     { "source": "/services", "destination": "/#services", "permanent": true },
     { "source": "/services.html", "destination": "/#services", "permanent": true },

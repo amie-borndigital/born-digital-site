@@ -23,7 +23,8 @@
   // Mobile menu
   var menu = document.getElementById('mobile-menu');
   var openBtn = document.querySelector('.menu-btn');
-  var closeBtn = menu.querySelector('.menu-close');
+  var closeBtn = menu && menu.querySelector('.menu-close');
+  if (menu && openBtn && closeBtn) {
 
   function setMenu(open) {
     menu.hidden = !open;
@@ -39,10 +40,12 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !menu.hidden) setMenu(false);
   });
+  }
 
   // Service carousel arrows, shown only when the cards overflow
   var row = document.querySelector('.service-row');
   var arrows = document.querySelector('.carousel-arrows');
+  if (row && arrows) {
   var prev = arrows.querySelector('[data-dir="-1"]');
   var next = arrows.querySelector('[data-dir="1"]');
 
@@ -62,9 +65,11 @@
   row.addEventListener('scroll', updateArrows, { passive: true });
   window.addEventListener('resize', updateArrows);
   updateArrows();
+  }
 
   // Phone call bar, shown after scrolling 500px
   var bar = document.querySelector('.call-bar');
+  if (bar) {
   var barLinks = bar.querySelectorAll('a');
   var barShown = false;
   function updateBar() {
@@ -77,22 +82,26 @@
   }
   window.addEventListener('scroll', updateBar, { passive: true });
   updateBar();
+  }
 
   // Boiler card: go straight into the boiler questions with the postcode filled in
-  var boilerForm = document.querySelector('.boiler-form');
-  var boilerPc = boilerForm.querySelector('input');
-  var boilerNote = boilerForm.querySelector('.boiler-demo-note');
-  boilerPc.addEventListener('input', function () {
-    boilerNote.hidden = boilerPc.value.trim().toUpperCase() !== 'AB1 2CD';
-  });
-  boilerForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var pc = boilerPc.value.trim().toUpperCase();
-    window.location.href = 'quote/index.html' + (pc ? '?postcode=' + encodeURIComponent(pc) : '') + '#/boiler-quote';
+  // Works on any page: the form's action says where the funnel is (quote/ or ../quote/).
+  document.querySelectorAll('.boiler-form').forEach(function (boilerForm) {
+    var boilerPc = boilerForm.querySelector('input');
+    var boilerNote = boilerForm.querySelector('.boiler-demo-note');
+    boilerPc.addEventListener('input', function () {
+      if (boilerNote) boilerNote.hidden = boilerPc.value.trim().toUpperCase() !== 'PO5 1AA';
+    });
+    boilerForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pc = boilerPc.value.trim().toUpperCase();
+      window.location.href = boilerForm.getAttribute('action') + (pc ? '?postcode=' + encodeURIComponent(pc) : '') + '#/boiler-quote';
+    });
   });
 
   // Example form: check the required fields, then show a note. Nothing is sent.
   var form = document.querySelector('.quote-form');
+  if (form) {
   var note = form.querySelector('.form-note');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -112,4 +121,5 @@
     note.textContent = 'Thanks! This is an example website, so your enquiry has not been sent.';
     form.reset();
   });
+  }
 })();
